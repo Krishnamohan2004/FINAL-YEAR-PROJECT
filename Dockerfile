@@ -11,20 +11,23 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     libsm6 \
     libxext6 \
     libxrender1 \
-    xvfb \
-    xauth \
+    libgomp1 \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-
-EXPOSE 8080
 
 # Install Python dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy the rest of the application code
-COPY . .
+# Copy the application code and files
+COPY "smart vote.py" .
+COPY "smart vote _web.py" .
+COPY haarcascade_frontalface_default.xml .
+
+# Create voter_images directory (user will mount their images here)
+RUN mkdir -p voter_images
 
 # Default command to run the voting script
-CMD ["xvfb-run", "-a", "python", "smart vote.py"]
+# Note: For GUI display, use X11 forwarding: docker run -e DISPLAY=$DISPLAY -v /tmp/.X11-unix:/tmp/.X11-unix
+CMD ["python", "smart vote.py"]
