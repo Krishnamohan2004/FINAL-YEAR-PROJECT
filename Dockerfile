@@ -21,9 +21,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy the application code and files
-COPY "smart vote.py" .
-COPY "smart vote _web.py" .
-COPY haarcascade_frontalface_default.xml .
+COPY . .
 
 # Create voter_images directory (user will mount their images here)
 RUN mkdir -p voter_images
